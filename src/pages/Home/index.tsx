@@ -30,8 +30,12 @@ export function Home() {
 
   return (
     <div class="home">
-      <Messages messages={messages.value} />
-      <Prompt onChange={handleNewMessage} />
+      <div class="messages">
+        <Messages messages={messages.value} />
+      </div>
+      <div class="prompt">
+        <Prompt onChange={handleNewMessage} />
+      </div>
     </div>
   );
 }
