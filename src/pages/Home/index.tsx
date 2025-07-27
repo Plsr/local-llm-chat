@@ -2,12 +2,17 @@ import { signal, useSignal } from "@preact/signals";
 import "./style.css";
 import { Prompt } from "../../components/Prompt";
 
+type Message = {
+  content: string;
+  role: "user" | "agent";
+};
+
 export function Home() {
-  const messages = useSignal<string[]>([]);
+  const messages = useSignal<Message[]>([]);
   const context = useSignal<number[]>([]);
 
   const handleNewMessage = async (message: string) => {
-    messages.value = [...messages.value, message];
+    messages.value = [...messages.value, { content: message, role: "user" }];
     await getLLMResponse(message);
   };
 
@@ -25,7 +30,7 @@ export function Home() {
     const parsedRes = await res.json();
     const answer = parsedRes.response;
 
-    messages.value = [...messages.value, answer];
+    messages.value = [...messages.value, { content: answer, role: "agent" }];
     context.value = [...parsedRes.context];
   };
 
@@ -41,12 +46,18 @@ export function Home() {
   );
 }
 
-function Messages(props) {
+type MessageProps = {
+  messages: Message[];
+};
+
+function Messages(props: MessageProps) {
   return (
     <div>
       <p>messages</p>
       {props.messages.map((message) => (
-        <p>{message}</p>
+        <p style={{ textAlign: message.role === "user" ? "right" : "left" }}>
+          {message.content}
+        </p>
       ))}
     </div>
   );
