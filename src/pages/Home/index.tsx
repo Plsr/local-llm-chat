@@ -1,5 +1,6 @@
 import { signal, useSignal } from "@preact/signals";
 import "./style.css";
+import { Prompt } from "../../components/Prompt";
 
 export function Home() {
   const messages = useSignal<string[]>([]);
@@ -48,30 +49,5 @@ function Messages(props) {
         <p>{message}</p>
       ))}
     </div>
-  );
-}
-
-type PromptProps = {
-  onChange: (message: string) => void;
-};
-
-function Prompt(props: PromptProps) {
-  const input = signal<string>("");
-
-  const handleChange = () => {
-    props.onChange(input.value);
-  };
-
-  return (
-    <>
-      <input
-        placeholder="message"
-        value={input}
-        onChange={(e) => {
-          input.value = e.currentTarget.value;
-        }}
-      />
-      <button onClick={handleChange}>Send</button>
-    </>
   );
 }
