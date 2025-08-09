@@ -1,0 +1,13 @@
+.messages .user {
+  background-color: #666666;
+  display: inline-block;
+  border-radius: 12px;
+  align-self: flex-end;
+  text-align: right;
+  padding: 4px 12px;
+}
+
+.messages .agent {
+  align-self: flex-end;
+  text-align: left;
+}

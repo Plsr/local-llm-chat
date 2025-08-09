@@ -21,7 +21,7 @@ export function Prompt(props: PromptProps) {
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
-            props.onChange(e.currentTarget.value);
+            handleSubmit();
           }
         }}
         onChange={(e) => {
